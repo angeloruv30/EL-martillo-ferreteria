@@ -28,6 +28,7 @@ class ProductoForm(forms.ModelForm):
             "stock",
             "stock_minimo",
             "descripcion",
+            'imagen',
         ]
         widgets = {
             "nombre": forms.TextInput(attrs={"class": "form-control"}),
@@ -39,6 +40,7 @@ class ProductoForm(forms.ModelForm):
             "stock": forms.NumberInput(attrs={"class": "form-control", "min": "0"}),
             "stock_minimo": forms.NumberInput(attrs={"class": "form-control", "min": "0"}),
             "descripcion": forms.Textarea(attrs={"class": "form-control", "rows": 3}),
+             'imagen': forms.ClearableFileInput(attrs={'class': 'form-control'}),
         }
 
     def clean_codigo_barras(self):

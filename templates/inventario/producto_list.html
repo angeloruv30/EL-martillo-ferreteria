@@ -35,6 +35,19 @@
   {% for producto in productos %}
     <div class="col">
       <div class="card h-100 shadow-sm">
+                {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" class="card-img-top"
+                 alt="{{ producto.nombre }}" style="height: 200px; object-fit: cover;">
+        {% else %}
+            <img src="https://via.placeholder.com/300x200?text=Sin+Imagen"
+                 class="card-img-top" alt="Sin imagen">
+        {% endif %}
+
+        <div class="card-body">
+            <h5 class="card-title">{{ producto.nombre }}</h5>
+            ...
+        </div>
+    </div>
         <div class="card-body">
           <span class="badge text-bg-secondary mb-2">{{ producto.categoria.nombre }}</span>
           <h2 class="h5 card-title">{{ producto.nombre }}</h2>

@@ -77,9 +77,12 @@ LOGIN_REDIRECT_URL = "inventario:lista"
 LOGOUT_REDIRECT_URL = "inventario:lista"
 
 MESSAGE_TAGS = {
-    messages.DEBUG: "secondary",
+        messages.DEBUG: "secondary",
     messages.INFO: "info",
     messages.SUCCESS: "success",
     messages.WARNING: "warning",
     messages.ERROR: "danger",
 }
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'

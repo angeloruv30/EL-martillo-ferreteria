@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Catálogo{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h3 m-0">Catálogo de productos</h1>
+  <span class="text-muted">{{ total_resultados }} producto{{ total_resultados|pluralize }}</span>
+</div>
+
+{% if user.is_authenticated and productos_stock_bajo %}
+  <div class="alert alert-warning">
+    Hay <strong>{{ productos_stock_bajo }}</strong> producto{{ productos_stock_bajo|pluralize }}
+    con stock bajo o agotado.
+  </div>
+{% endif %}
+
+<form method="get" action="{% url 'inventario:lista' %}" class="row g-2 mb-4" id="form-busqueda">
+  <div class="col-md-8">
+    <input type="search" name="q" id="q" value="{{ q }}" class="form-control"
+           placeholder="Buscar por nombre, código de barras o categoría…" autocomplete="off">
+  </div>
+  <div class="col-md-4 d-flex gap-2">
+    <button type="submit" class="btn btn-dark">Buscar</button>
+    {% if q %}
+      <a href="{% url 'inventario:lista' %}" class="btn btn-outline-secondary">Limpiar búsqueda</a>
+    {% endif %}
+  </div>
+</form>
+
+{% if q %}
+  <p class="text-muted">Resultados para «<strong>{{ q }}</strong>»</p>
+{% endif %}
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+  {% for producto in productos %}
+    <div class="col">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">{{ producto.categoria.nombre }}</span>
+          <h2 class="h5 card-title">{{ producto.nombre }}</h2>
+          <p class="fs-4 fw-bold text-success mb-2">${{ producto.precio|floatformat:2 }}</p>
+          <p class="mb-1">
+            <strong>Stock:</strong>
+            {% if producto.stock == 0 %}
+              <span class="badge text-bg-danger">Agotado</span>
+            {% elif producto.stock_bajo %}
+              <span class="badge text-bg-warning">{{ producto.stock }} (bajo)</span>
+            {% else %}
+              <span class="badge text-bg-success">{{ producto.stock }}</span>
+            {% endif %}
+          </p>
+          <p class="text-muted small mb-0"><strong>Código de barras:</strong> {{ producto.codigo_barras }}</p>
+        </div>
+        {% if user.is_authenticated %}
+          <div class="card-footer bg-white d-flex gap-2">
+            <a href="{% url 'inventario:editar' producto.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+            <a href="{% url 'inventario:eliminar' producto.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      <div class="alert alert-secondary">No se encontraron productos.</div>
+    </div>
+  {% endfor %}
+</div>
+
+{% include "inventario/_paginacion.html" %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const q = document.getElementById('q');
+  let temporizador;
+  q.addEventListener('input', () => {
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => q.form.submit(), 500);
+  });
+  if (new URLSearchParams(location.search).has('q')) {
+    q.focus();
+    q.setSelectionRange(q.value.length, q.value.length);
+  }
+</script>
+{% endblock %}

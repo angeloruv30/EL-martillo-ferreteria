@@ -44,11 +44,6 @@
         {% endif %}
 
         <div class="card-body">
-            <h5 class="card-title">{{ producto.nombre }}</h5>
-            ...
-        </div>
-    </div>
-        <div class="card-body">
           <span class="badge text-bg-secondary mb-2">{{ producto.categoria.nombre }}</span>
           <h2 class="h5 card-title">{{ producto.nombre }}</h2>
           <p class="fs-4 fw-bold text-success mb-2">${{ producto.precio|floatformat:2 }}</p>
